@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  ainft-forward:
+    image: ainft-forward-proxy
+    build: .
+    container_name: ainft-forward-proxy
+    ports:
+      - "3077:3000"
+    environment:
+      PORT: 3000
+      UPSTREAM_URL: "https://chat.ainft.com/webapi/chat/openai"
+      DEFAULT_MODEL: "gpt-5.2"
+    restart: unless-stopped
